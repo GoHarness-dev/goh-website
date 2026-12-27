@@ -2,8 +2,73 @@
   "schemaVersion": 1,
   "id": "harness-bench-rounds",
   "title": "Improvement rounds · Harness-Bench",
-  "published": "2026-12-25",
+  "published": "2026-12-28",
   "sections": [
+    {
+      "id": "qwen38-27b",
+      "title": "Larger model: 56 of 274 tasks with Qwen3.8-27B",
+      "description": "The first run with a 27-billion-parameter model, one attempt per task. It covers 56 tasks, so it is a partial result.",
+      "methodology": "Harness-Bench tasks run with a 4-bit copy of Qwen3.8-27B on llama.cpp on one Mac, at temperature 0.6 with at most 60 requests and 1,200 seconds per task. The benchmark's own hidden checks give partial credit from 0 to 100%; a task passes at 80%. Costs price the same tokens at Claude Haiku 5.5 rates; the local runs themselves were free. Thinking on, replies of up to 8,192 tokens. Logs were read for half of the tasks; the others were only scored.",
+      "note": "The average over all 56 tasks is 65.3%, with a 95% range of about 56 to 75. Three runs reached the time limit. Harness-Bench asks the tested model to re-check some failed cases, which added 0.5 points to the average.",
+      "sources": [
+        {
+          "label": "Runner and scorecard",
+          "url": "https://github.com/Sanidhya14321/goh/tree/1e1c8da507818c64affa87032bc0b987612c8d5f/bench/harness_bench"
+        }
+      ],
+      "result": {
+        "kind": "live-efficiency",
+        "columnLabels": [
+          "Metric",
+          "Logs read (28 tasks)",
+          "Scored only (28 tasks)"
+        ],
+        "rows": [
+          [
+            "Score (%)",
+            67.3,
+            63.4
+          ],
+          [
+            "Tasks passed (%)",
+            46,
+            50
+          ],
+          [
+            "Input tokens per task",
+            144445,
+            127103
+          ],
+          [
+            "Output tokens per task",
+            10530,
+            8265
+          ],
+          [
+            "Cost per 100 tasks (USD)",
+            0.85,
+            0.69
+          ],
+          [
+            "Time per task (s)",
+            413,
+            319
+          ]
+        ],
+        "charts": [
+          {
+            "title": "Average score",
+            "unit": "%",
+            "row": 0,
+            "columns": [
+              1,
+              2
+            ],
+            "decimals": 1
+          }
+        ]
+      }
+    },
     {
       "id": "full-run",
       "title": "Wider run: 165 of 274 tasks",

@@ -68,9 +68,13 @@ test('benchmark files keep their order, match their name and chart numeric cells
 test('published scores have one value per agent, and ours matches the measured groups', () => {
   const paper = json('../data/harness-bench-paper.json');
   const { goharness } = readPaper(paper);
-  const [, read, scored] = json('../data/benchmarks/harness-bench-rounds.json').sections
-    .find(({ id }: { id: string }) => id === 'full-run').result.rows[0];
-  assert.equal(goharness.score, Number(((84 * read + 81 * scored) / 165).toFixed(1)));
+  const { sections } = json('../data/benchmarks/harness-bench-rounds.json');
+  for (const [index, id, readTasks, scoredTasks] of [[0, 'qwen38-27b', 28, 28], [1, 'full-run', 84, 81]] as const) {
+    const [, read, scored] = sections.find((section: { id: string }) => section.id === id).result.rows[0];
+    const { score, tasks } = goharness[index];
+    assert.equal(tasks, readTasks + scoredTasks);
+    assert.ok(Math.abs(score - (readTasks * read + scoredTasks * scored) / tasks) < 0.06);
+  }
   paper.models[0].scores.pop();
   assert.throws(() => readPaper(paper));
 });

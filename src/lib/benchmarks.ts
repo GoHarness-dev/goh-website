@@ -75,7 +75,7 @@ const paperSchema = z.object({
   tasks: positive,
   agents: z.array(z.object({ name: text, version: text }).strict()).min(2),
   models: z.array(z.object({ name: text, scores: z.array(score) }).strict()).min(1),
-  goharness: z.object({ model: text, score, tasks: positive }).strict(),
+  goharness: z.array(z.object({ model: text, score, tasks: positive }).strict()).min(1),
 }).strict().refine(({ agents, models }) => models.every(({ scores }) => scores.length === agents.length), 'Expected one score per agent');
 
 export const readPaper = (data: unknown) => paperSchema.parse(data);

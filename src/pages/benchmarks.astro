@@ -10,12 +10,12 @@ const sets = readBenchmarkSets(import.meta.glob('../../data/benchmarks/*.json', 
 const paper = readPaper(paperData);
 const record = 'https://github.com/Sanidhya14321/goh/blob/1e1c8da507818c64affa87032bc0b987612c8d5f/docs/BENCHMARKS.md';
 const differences = [
-  ['Model', 'Qwen3.5-4B, 4 billion parameters', 'Ten models. The smallest with a stated size has 27 billion'],
-  ['Tasks', '165 of 274. We stopped the run early', 'All 274'],
-  ['Turn limit', '60', '150'],
-  ['Time limit', '10 minutes per task', 'Not stated in the paper'],
-  ['Context window', '32,768 tokens', 'Up to 200,000 tokens before an agent shortens it'],
-  ['Attempts', 'One per task', 'One per task'],
+  ['Model', 'Qwen3.8-27B, compressed to 4 bits', 'Qwen3.5-4B, 4 billion parameters', 'Ten models. The smallest with a stated size has 27 billion'],
+  ['Tasks', '56 of 274', '165 of 274. We stopped the run early', 'All 274'],
+  ['Turn limit', '60', '60', '150'],
+  ['Time limit', '20 minutes per task', '10 minutes per task', 'Not stated in the paper'],
+  ['Context window', '32,768 tokens', '32,768 tokens', 'Up to 200,000 tokens before an agent shortens it'],
+  ['Attempts', 'One per task', 'One per task', 'One per task'],
 ];
 const changes = [
   { round: '2', change: 'Continue after a reply was cut off. Report data files it could not read', score: '18.2 to 24.2', range: '-2.1 to 13.2', kept: true },
@@ -27,7 +27,7 @@ const changes = [
   { round: '8', change: "Send the model's reasoning back, and check documents against the request", score: '25.1 to 26.1', range: '-8.6 to 12.3', kept: false },
 ];
 ---
-<Site title="Benchmarks | GoHarness" description="Harness-Bench scores for Claude Code, Codex, OpenCode and other agents, next to what GoHarness scored with a small local model." page="benchmarks">
+<Site title="Benchmarks | GoHarness" description="Harness-Bench scores for Claude Code, Codex, OpenCode and other agents, next to what GoHarness scored with two local models." page="benchmarks">
   <div class="shell page">
     <header class="page-head">
       <h1>Benchmarks</h1>
@@ -37,14 +37,14 @@ const changes = [
     <section class="section" aria-labelledby="agents" data-draw>
       <div class="section-head">
         <h2 id="agents">Scores for other agents</h2>
-        <p>No one has published a score for Claude Code, or any other agent here, with the 4-billion-parameter model we use. The published scores use larger models, so the two groups below do not rank GoHarness against the others.</p>
+        <p>Our runs cover only part of the tasks. The Qwen3.8-27B run used a compressed copy of the model on one Mac, and 56 tasks leave a 95% range of about 56 to 75. No one has published a score for the other agents with the 4-billion-parameter model. The two groups below therefore do not rank GoHarness against the others.</p>
       </div>
       <ScoreChart />
       <div class="table-scroll" role="region" aria-labelledby="differences-caption" tabindex="0">
         <table>
           <caption id="differences-caption">Why the two groups cannot be compared directly</caption>
-          <thead><tr><td></td><th scope="col">GoHarness, our run</th><th scope="col">Other agents, the paper</th></tr></thead>
-          <tbody>{differences.map(([name, ours, theirs]) => <tr><th scope="row">{name}</th><td>{ours}</td><td>{theirs}</td></tr>)}</tbody>
+          <thead><tr><td></td><th scope="col">GoHarness, Qwen3.8-27B</th><th scope="col">GoHarness, Qwen3.5-4B</th><th scope="col">Other agents, the paper</th></tr></thead>
+          <tbody>{differences.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
       <details class="round">
@@ -59,7 +59,7 @@ const changes = [
           </div>
         </div>
       </details>
-      <p class="fine">Published scores: Yao et al., <a href={paper.source}>Harness-Bench, version 2</a>, <a href={paper.table}>Table 2 and Table 5</a>, 15 October 2026, CC BY 4.0. Our score: <a href={`${record}#harness-bench-rounds-with-a-small-local-model`}>benchmark record</a>, 24 and 25 December 2026, using a development build that is newer than v1.1.0.</p>
+      <p class="fine">Published scores: Yao et al., <a href={paper.source}>Harness-Bench, version 2</a>, <a href={paper.table}>Table 2 and Table 5</a>, 15 October 2026, CC BY 4.0. Our scores: <a href={`${record}#harness-bench-rounds-with-a-small-local-model`}>benchmark record</a>, 24 to 27 December 2026, using development builds that are newer than v1.1.0.</p>
     </section>
 
     <section class="section split" aria-labelledby="requests" data-draw>
