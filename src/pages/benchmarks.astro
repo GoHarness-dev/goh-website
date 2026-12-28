@@ -8,14 +8,29 @@ import { readBenchmarkSets, readPaper } from '../lib/benchmarks';
 
 const sets = readBenchmarkSets(import.meta.glob('../../data/benchmarks/*.json', { eager: true, import: 'default' }));
 const paper = readPaper(paperData);
-const record = 'https://github.com/Sanidhya14321/goh/blob/1e1c8da507818c64affa87032bc0b987612c8d5f/docs/BENCHMARKS.md';
+const record = 'https://github.com/Sanidhya14321/goh/blob/e23291eb651c561606adbd448b431afa000f299d/docs/BENCHMARKS.md';
+const results = [
+  { label: 'Small model', detail: 'Qwen3.5-4B, 165 tasks', value: 24.7 },
+  { label: 'Larger model', detail: 'Qwen3.8-27B, 56 tasks', value: 65.3 },
+  { label: 'Newer, faster model', detail: 'Qwen4-27B, the same 56 tasks', value: 61.8, own: true },
+  { label: 'Newer, faster model, other tasks', detail: 'Qwen4-27B, 46 different tasks', value: 57.3, own: true },
+];
+const meaning = [
+  { term: 'It gets about 6 in 10 points', text: 'With the newer model, GoHarness scored 61.8 out of 100. It passed 24 of 56 tasks, which means 80 points or more.' },
+  { term: 'Check its work', text: 'More than half of the tasks did not pass. Treat a result as a good draft and look it over before you rely on it.' },
+  { term: 'The AI model matters a lot', text: 'GoHarness is the assistant around an AI model. With a small model it scored 24.7, and with a larger one 65.3. The tasks were not all the same, but the gap is large.' },
+  { term: 'Next to other assistants', text: 'With the Qwen3.8-27B model, seven other assistants scored between 25.9 and 65.1 in published tests. GoHarness scored 65.3, but on only 56 of the 274 tasks. That puts it in the same range and does not prove that it is better.' },
+  { term: 'The newer model is faster', text: 'It took about 3 minutes per task instead of 6. It scored 3.5 points less on the same tasks, a gap small enough to be chance.' },
+  { term: 'Recent fixes: too early to tell', text: 'Three fixes moved the score from 60.4 to 61.8 on the same tasks. That is too small a step to prove they helped.' },
+  { term: 'Why tasks fail', text: 'We looked into 21 failed tasks from the latest run. In 14 the work was wrong. In 6 the test applied a rule that the task never mentions. One is unclear.' },
+];
 const differences = [
-  ['Model', 'Qwen3.8-27B, compressed to 4 bits', 'Qwen3.5-4B, 4 billion parameters', 'Ten models. The smallest with a stated size has 27 billion'],
-  ['Tasks', '56 of 274', '165 of 274. We stopped the run early', 'All 274'],
-  ['Turn limit', '60', '60', '150'],
-  ['Time limit', '20 minutes per task', '10 minutes per task', 'Not stated in the paper'],
-  ['Context window', '32,768 tokens', '32,768 tokens', 'Up to 200,000 tokens before an agent shortens it'],
-  ['Attempts', 'One per task', 'One per task', 'One per task'],
+  ['Model', 'Qwen4-27B, a community cut of a 35B model, compressed to 4 bits', 'Qwen3.8-27B, compressed to 4 bits', 'Qwen3.5-4B, 4 billion parameters', 'Ten models. The smallest with a stated size has 27 billion'],
+  ['Tasks', '56 of 274. Another 46 are listed below', '56 of 274', '165 of 274. We stopped the run early', 'All 274'],
+  ['Turn limit', '60', '60', '60', '150'],
+  ['Time limit', '20 minutes per task', '20 minutes per task', '10 minutes per task', 'Not stated in the paper'],
+  ['Context window', '32,768 tokens', '32,768 tokens', '32,768 tokens', 'Up to 200,000 tokens before an agent shortens it'],
+  ['Attempts', 'One per task', 'One per task', 'One per task', 'One per task'],
 ];
 const changes = [
   { round: '2', change: 'Continue after a reply was cut off. Report data files it could not read', score: '18.2 to 24.2', range: '-2.1 to 13.2', kept: true },
@@ -27,23 +42,33 @@ const changes = [
   { round: '8', change: "Send the model's reasoning back, and check documents against the request", score: '25.1 to 26.1', range: '-8.6 to 12.3', kept: false },
 ];
 ---
-<Site title="Benchmarks | GoHarness" description="Harness-Bench scores for Claude Code, Codex, OpenCode and other agents, next to what GoHarness scored with two local models." page="benchmarks">
+<Site title="Benchmarks | GoHarness" description="Harness-Bench scores for Claude Code, Codex, OpenCode and other agents, next to what GoHarness scored with three local models, explained in plain words." page="benchmarks">
   <div class="shell page">
     <header class="page-head">
       <h1>Benchmarks</h1>
-      <p><a href="https://github.com/Qihoo360/harness-bench">Harness-Bench</a> gives coding agents the same office, data, operations and software tasks and grades the files they leave behind. A task earns partial credit, so the score is an average out of 100.</p>
+      <p>A benchmark is an exam for AI assistants. <a href="https://github.com/Qihoo360/harness-bench">Harness-Bench</a> gives each one the same office, data, operations and software tasks and grades the files it leaves behind. Each task earns 0 to 100 points, and 80 is a pass. The scores here are averages.</p>
     </header>
+
+    <section class="section" aria-labelledby="summary" data-draw>
+      <div class="section-head">
+        <h2 id="summary">How GoHarness is doing</h2>
+        <p>Longer bars are better, and 100 would be a perfect score. Compare only bars that used the same tasks: some sets of tasks are harder than others.</p>
+      </div>
+      <Bars title="Average score out of 100" values={results} maximum={100} unit="points" decimals={1} />
+      <dl class="outcomes results">{meaning.map(({ term, text }) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+      <p class="fine">All runs were ours, on one Mac, with one try per task. A second try would give slightly different scores. The sections below hold the details.</p>
+    </section>
 
     <section class="section" aria-labelledby="agents" data-draw>
       <div class="section-head">
         <h2 id="agents">Scores for other agents</h2>
-        <p>Our runs cover only part of the tasks. The Qwen3.8-27B run used a compressed copy of the model on one Mac, and 56 tasks leave a 95% range of about 56 to 75. No one has published a score for the other agents with the 4-billion-parameter model. The two groups below therefore do not rank GoHarness against the others.</p>
+        <p>Our runs cover only part of the tasks. The 27B runs used compressed copies of the models on one Mac, and 56 tasks leave a 95% range of about 9 points either way. No one has published a score for the other agents with Qwen4-27B or the 4-billion-parameter model. The two groups below therefore do not rank GoHarness against the others.</p>
       </div>
       <ScoreChart />
       <div class="table-scroll" role="region" aria-labelledby="differences-caption" tabindex="0">
         <table>
           <caption id="differences-caption">Why the two groups cannot be compared directly</caption>
-          <thead><tr><td></td><th scope="col">GoHarness, Qwen3.8-27B</th><th scope="col">GoHarness, Qwen3.5-4B</th><th scope="col">Other agents, the paper</th></tr></thead>
+          <thead><tr><td></td><th scope="col">GoHarness, Qwen4-27B</th><th scope="col">GoHarness, Qwen3.8-27B</th><th scope="col">GoHarness, Qwen3.5-4B</th><th scope="col">Other agents, the paper</th></tr></thead>
           <tbody>{differences.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
@@ -59,7 +84,7 @@ const changes = [
           </div>
         </div>
       </details>
-      <p class="fine">Published scores: Yao et al., <a href={paper.source}>Harness-Bench, version 2</a>, <a href={paper.table}>Table 2 and Table 5</a>, 15 October 2026, CC BY 4.0. Our scores: <a href={`${record}#harness-bench-rounds-with-a-small-local-model`}>benchmark record</a>, 24 to 27 December 2026, using development builds that are newer than v1.1.0.</p>
+      <p class="fine">Published scores: Yao et al., <a href={paper.source}>Harness-Bench, version 2</a>, <a href={paper.table}>Table 2 and Table 5</a>, 15 October 2026, CC BY 4.0. Our scores: <a href={`${record}#harness-bench-rounds-with-a-small-local-model`}>benchmark record</a>, 24 to 28 December 2026, using development builds that are newer than v1.1.0.</p>
     </section>
 
     <section class="section split" aria-labelledby="requests" data-draw>

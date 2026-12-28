@@ -5,6 +5,144 @@
   "published": "2026-12-28",
   "sections": [
     {
+      "id": "qwen4-27b",
+      "title": "Newer model: the same 56 tasks with Qwen4-27B",
+      "description": "The same tasks as the Qwen3.8-27B run, one attempt each, after three fixes to GoHarness.",
+      "methodology": "Harness-Bench tasks run with a 4-bit copy of Qwen4-27B-A3B-Coder, a community cut of Qwen 4 35B, on llama.cpp on one Mac, at temperature 1.0 with at most 60 requests and 1,200 seconds per task. The benchmark's own hidden checks give partial credit from 0 to 100%; a task passes at 80%. Costs price the same tokens at Claude Haiku 5.5 rates; the local runs themselves were free. Thinking on, replies of up to 8,192 tokens.",
+      "note": "The average over all 56 tasks is 61.8%, with 24 passed. Before the three fixes it was 60.4%, with 23 passed. The difference of 1.4 points (95% range -6.9 to 10.0) may be chance. In both runs one task lacked files it needed because of the benchmark set-up.",
+      "sources": [
+        {
+          "label": "Benchmark record",
+          "url": "https://github.com/Sanidhya14321/goh/blob/e23291eb651c561606adbd448b431afa000f299d/docs/BENCHMARKS.md#harness-bench-with-27b-models"
+        },
+        {
+          "label": "Runner and scorecard",
+          "url": "https://github.com/Sanidhya14321/goh/tree/e23291eb651c561606adbd448b431afa000f299d/bench/harness_bench"
+        }
+      ],
+      "result": {
+        "kind": "live-efficiency",
+        "columnLabels": [
+          "Metric",
+          "Logs read (28 tasks)",
+          "Scored only (28 tasks)"
+        ],
+        "rows": [
+          [
+            "Score (%)",
+            66.7,
+            57.0
+          ],
+          [
+            "Tasks passed (%)",
+            46,
+            39
+          ],
+          [
+            "Input tokens per task",
+            217513,
+            153922
+          ],
+          [
+            "Output tokens per task",
+            15203,
+            10244
+          ],
+          [
+            "Cost per 100 tasks (USD)",
+            1.26,
+            0.86
+          ],
+          [
+            "Time per task (s)",
+            229,
+            152
+          ]
+        ],
+        "charts": [
+          {
+            "title": "Average score",
+            "unit": "%",
+            "row": 0,
+            "columns": [
+              1,
+              2
+            ],
+            "decimals": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen4-27b-more",
+      "title": "More tasks: 46 others with Qwen4-27B",
+      "description": "Tasks that were not in the 56 above, one attempt each. We stopped this run before the last 10 of its 56 tasks.",
+      "methodology": "Harness-Bench tasks run with a 4-bit copy of Qwen4-27B-A3B-Coder, a community cut of Qwen 4 35B, on llama.cpp on one Mac, at temperature 1.0 with at most 60 requests and 1,200 seconds per task. The benchmark's own hidden checks give partial credit from 0 to 100%; a task passes at 80%. Costs price the same tokens at Claude Haiku 5.5 rates; the local runs themselves were free. Thinking on, replies of up to 8,192 tokens.",
+      "note": "The average over the 46 tasks is 57.3%, with a 95% range of about 48 to 67 and 16 passed. The tasks differ from the first 56, so the lower score does not show that GoHarness got worse. We read the logs of 21 failed tasks: in 14 the work was wrong, in 6 the grader applied a rule the task does not state, and 1 is unclear.",
+      "sources": [
+        {
+          "label": "Benchmark record",
+          "url": "https://github.com/Sanidhya14321/goh/blob/e23291eb651c561606adbd448b431afa000f299d/docs/BENCHMARKS.md#harness-bench-with-27b-models"
+        },
+        {
+          "label": "Runner and scorecard",
+          "url": "https://github.com/Sanidhya14321/goh/tree/e23291eb651c561606adbd448b431afa000f299d/bench/harness_bench"
+        }
+      ],
+      "result": {
+        "kind": "live-efficiency",
+        "columnLabels": [
+          "Metric",
+          "Logs read (28 tasks)",
+          "Scored only (18 tasks)"
+        ],
+        "rows": [
+          [
+            "Score (%)",
+            52.5,
+            64.8
+          ],
+          [
+            "Tasks passed (%)",
+            25,
+            50
+          ],
+          [
+            "Input tokens per task",
+            233832,
+            211671
+          ],
+          [
+            "Output tokens per task",
+            16414,
+            12997
+          ],
+          [
+            "Cost per 100 tasks (USD)",
+            1.37,
+            1.14
+          ],
+          [
+            "Time per task (s)",
+            268,
+            200
+          ]
+        ],
+        "charts": [
+          {
+            "title": "Average score",
+            "unit": "%",
+            "row": 0,
+            "columns": [
+              1,
+              2
+            ],
+            "decimals": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "qwen38-27b",
       "title": "Larger model: 56 of 274 tasks with Qwen3.8-27B",
       "description": "The first run with a 27-billion-parameter model, one attempt per task. It covers 56 tasks, so it is a partial result.",
@@ -74,7 +212,7 @@
       "title": "Wider run: 165 of 274 tasks",
       "description": "Round 6's version on many more tasks, one attempt each. The run was stopped early, so this is a partial result.",
       "methodology": "Harness-Bench tasks run with qwen3.5:4b on Ollama on one Mac, at temperature 0.6 with at most 60 requests and 600 seconds per task. The benchmark's own hidden checks give partial credit from 0 to 100%; a task passes at 80%. Costs price the same tokens at Claude Haiku 5.5 rates; the local runs themselves were free. Thinking on, replies of up to 8,192 tokens. Logs were read for some of the tasks; the others were only scored.",
-      "note": "The turn or time limit cut off 23 of the 84 runs whose logs were read. Those averaged 1.5%; the other 61 averaged 35.2%. GoHarness changes made after this run have no benchmark score yet.",
+      "note": "The turn or time limit cut off 23 of the 84 runs whose logs were read. Those averaged 1.5%; the other 61 averaged 35.2%. Later GoHarness versions were not scored with this model.",
       "sources": [
         {
           "label": "Benchmark record",

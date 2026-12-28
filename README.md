@@ -25,7 +25,7 @@ Open the URL printed by Astro. For live reload while editing, use `npm run dev`.
 
 `data/benchmarks/` holds our own measurements. Match the filename to its unique report ID, set `schemaVersion` to `1`, and use the evidence publication date. Point sources to a release tag or a full source commit. Chart entries point to values in their own tables. The summary table of rounds and the first-request sizes are written in `src/pages/benchmarks.astro`.
 
-`data/harness-bench-paper.json` holds the scores for other agents, copied from Tables 2 and 5 of the [Harness-Bench paper](https://arxiv.org/abs/2605.27922v2) (CC BY 4.0). `goharness.score` is the task-weighted average of the two groups in the `full-run` section. The paper used larger models, so keep the two groups apart and keep the table that explains the differences.
+`data/harness-bench-paper.json` holds the scores for other agents, copied from Tables 2 and 5 of the [Harness-Bench paper](https://arxiv.org/abs/2605.27922v2) (CC BY 4.0). `goharness.score` is the task-weighted average of the two groups in the matching section of `harness-bench-rounds.json`. The plain-language summary at the top of the page (`results` and `meaning`) is written in `src/pages/benchmarks.astro`; update it with every new score. The paper used larger models, so keep the two groups apart and keep the table that explains the differences.
 
 `data/recorded-run.json` is a real GoHarness v1.1.0 session, written out from `goh run --format json`. Record it again when a release changes the output.
 

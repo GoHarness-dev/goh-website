@@ -69,7 +69,7 @@ test('published scores have one value per agent, and ours matches the measured g
   const paper = json('../data/harness-bench-paper.json');
   const { goharness } = readPaper(paper);
   const { sections } = json('../data/benchmarks/harness-bench-rounds.json');
-  for (const [index, id, readTasks, scoredTasks] of [[0, 'qwen38-27b', 28, 28], [1, 'full-run', 84, 81]] as const) {
+  for (const [index, id, readTasks, scoredTasks] of [[0, 'qwen4-27b', 28, 28], [1, 'qwen38-27b', 28, 28], [2, 'full-run', 84, 81]] as const) {
     const [, read, scored] = sections.find((section: { id: string }) => section.id === id).result.rows[0];
     const { score, tasks } = goharness[index];
     assert.equal(tasks, readTasks + scoredTasks);
