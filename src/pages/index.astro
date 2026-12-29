@@ -6,13 +6,14 @@ import Bars from '../components/Bars.astro';
 import { path, siteRoutes, taggedSource, upstream, userGuide } from '../lib/site';
 
 const outcomes = [
-  { name: 'Verified', state: 'passed', text: 'A test, build, lint, type check, assertion or program run passed after the last change. The record keeps the command and its exit code.' },
-  { name: 'Unverified', state: 'refused', text: 'Files changed, and no check that counts has passed on them.' },
+  { name: 'Verified', state: 'passed', text: 'The check you configured passed after the last change. The record keeps the command and its exit code.' },
+  { name: 'Checked', state: 'passed', text: 'A check that the model chose passed, such as the project’s tests. The record says what it showed.' },
+  { name: 'Unverified', state: 'refused', text: 'Files changed, and no test or other check of what they do has passed. A build or lint alone does not count.' },
   { name: 'Failed verification', state: 'failed', text: 'The check you configured still fails after the repair attempts you allowed.' },
   { name: 'No changes', state: 'done', text: 'The run ended without changing a file.' },
 ];
 const features = [
-  { name: 'Models', text: 'Sign in with ChatGPT, or use an API key for Anthropic, OpenAI, OpenRouter, Google Gemini or Groq. Ollama runs models on your own machine. Any endpoint that speaks a supported protocol also works.', link: '#providers' },
+  { name: 'Models', text: 'Sign in with ChatGPT, or use an API key for Anthropic, OpenAI, OpenRouter, Google Gemini or Groq. Ollama runs models on your own machine, and GoHarness can start it and download a model. Any endpoint that speaks a supported protocol also works.', link: '#providers' },
   { name: 'Edits', text: 'An edit is refused if the file changed since the model read it, or if the text to replace matches more than one place. /undo restores the files that the last turn edited.', link: '#file-editing' },
   { name: 'Sandbox', text: 'On macOS and Linux, commands can run in a sandbox that writes only to your project, temporary folders and paths you list. Windows has no sandbox, so Auto-edit and Auto ask before each command there.', link: '#shell-sandbox' },
   { name: 'Sessions', text: 'Each session is a journal on your disk. You can resume, fork, export or repair it. A tool call that was interrupted is never repeated without you.', link: '#sessions-and-recovery' },
@@ -42,7 +43,7 @@ const requests = [
 
   <section class="shell section" aria-labelledby="outcomes" data-draw>
     <div class="section-head">
-      <h2 id="outcomes">Every run ends in one of four ways</h2>
+      <h2 id="outcomes">Every run ends in one of five ways</h2>
       <p>GoHarness decides the outcome from what ran and what changed. The model's reply is not used as evidence.</p>
     </div>
     <dl class="outcomes">
@@ -62,7 +63,7 @@ const requests = [
 
   <section class="shell section" aria-labelledby="features" data-draw>
     <div class="section-head">
-      <h2 id="features">What you get in v1.1.0</h2>
+      <h2 id="features">What you get in v1.2.0</h2>
       <p>Everything here is in the current release for macOS, Linux and Windows. The links go to the guide for that version.</p>
     </div>
     <ul class="features">
@@ -84,7 +85,7 @@ const requests = [
     <div class="hero-actions">
       <a class="button primary" href={path(siteRoutes.start)}>Install GoHarness</a>
       <a href={path(siteRoutes.downloads)}>Download a binary</a>
-      <a href={`${taggedSource}/README.md`}>Read the v1.1.0 README</a>
+      <a href={`${taggedSource}/README.md`}>Read the v1.2.0 README</a>
     </div>
   </section>
 </Site>
