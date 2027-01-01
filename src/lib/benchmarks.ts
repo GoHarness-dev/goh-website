@@ -8,7 +8,7 @@ const decimals = z.number().int().min(0).max(2);
 const cell = z.union([text, number]);
 const source = z.object({
   label: text,
-  url: z.url().refine((value) => /^https:\/\/github\.com\/Sanidhya14321\/goh\/(?:blob|tree)\/(?:v\d+\.\d+\.\d+[-\w.]*|[a-f0-9]{40})\//.test(value)),
+  url: z.url().refine((value) => /^https:\/\/github\.com\/(?:GoHarness-dev|Sanidhya14321)\/goh\/(?:blob|tree)\/(?:v\d+\.\d+\.\d+[-\w.]*|[a-f0-9]{40})\//.test(value)),
 }).strict();
 
 const measurements = z.object({

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { bytesSchema, stableRelease, tagSchema, uploadedAssets } from './releases.ts';
 
-export const engineRepository = 'Sanidhya14321/goh';
+export const engineRepository = 'GoHarness-dev/goh';
 export const engineGitHub = `https://github.com/${engineRepository}`;
 
 export const enginePlatforms = [

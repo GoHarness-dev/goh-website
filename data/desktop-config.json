@@ -1,4 +1,4 @@
 {
-  "repository": "Sanidhya14321/goh-desktop",
+  "repository": "GoHarness-dev/goh-desktop",
   "requiredVariants": ["macos-universal", "ubuntu-amd64", "ubuntu-arm64", "windows-amd64", "windows-arm64"]
 }
