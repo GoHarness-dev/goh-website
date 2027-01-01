@@ -5,8 +5,8 @@ import { path, siteRoutes, taggedSource, upstream, userGuide } from '../lib/site
 
 const installGuide = `${taggedSource}/README.md#install`;
 const macLinux = `curl -fL ${upstream}/releases/latest/download/install.sh -o install.sh`;
-const brew = `brew tap sanidhya14321/goh ${upstream}
-brew install sanidhya14321/goh/goh`;
+const brew = `brew tap goharness-dev/goh ${upstream}
+brew install goharness-dev/goh/goh`;
 const powershell = `Invoke-WebRequest ${upstream}/releases/latest/download/install.ps1 -OutFile install.ps1`;
 const scoop = `scoop bucket add goh ${upstream}
 scoop install goh/goh`;

@@ -3,8 +3,8 @@
 This Astro site publishes reviewed engine benchmarks and a build-time GoHarness Desktop Beta download catalog. Update the beta site content when harness development is complete. A production build produces HTML and CSS in `dist/`. Node runs on the build machine only.
 
 - [Live GoHarness website](https://goh-website-three.vercel.app)
-- [GoHarness engine and CLI releases](https://github.com/Sanidhya14321/goh)
-- [GoHarness Desktop source](https://github.com/Sanidhya14321/goh-desktop) and [package availability](https://goh-website-three.vercel.app/downloads/#desktop)
+- [GoHarness engine and CLI releases](https://github.com/GoHarness-dev/goh)
+- [GoHarness Desktop source](https://github.com/GoHarness-dev/goh-desktop) and [package availability](https://goh-website-three.vercel.app/downloads/#desktop)
 
 ## Local preview and checks
 
@@ -35,7 +35,7 @@ Only describe features that are in the latest release. The Desktop section appea
 
 Run `npm run check:catalogs` to compare both checked-in catalogs with GitHub without changing the files. Run the matching refresh command when a published release changes.
 
-`data/engine.json` tracks public stable CLI releases from [Sanidhya14321/goh](https://github.com/Sanidhya14321/goh/releases/latest). The site shows uploaded CLI assets for macOS, Linux, and Windows. Binary links, sizes, and SHA-256 checksums refer to the same published version.
+`data/engine.json` tracks public stable CLI releases from [GoHarness-dev/goh](https://github.com/GoHarness-dev/goh/releases/latest). The site shows uploaded CLI assets for macOS, Linux, and Windows. Binary links, sizes, and SHA-256 checksums refer to the same published version.
 
 `data/desktop-config.json` sets the Desktop repository and the matrix required for a complete release. The default requires the five installers produced by the desktop release workflow for macOS Universal, Ubuntu amd64 and arm64, and Windows amd64 and arm64. The website links to the bundled GoHarness engine version when the Desktop release notes record it. To change the production Desktop release repository, update `data/desktop-config.json` and refresh the catalog in the same commit. Local and Pages builds can use `DESKTOP_RELEASE_REPO` for a matching refresh and build.
 
