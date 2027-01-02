@@ -1,4 +1,5 @@
 ---
+import Rail from './Rail.astro';
 import run from '../../data/recorded-run.json';
 const end = run.seconds;
 const place = (at: number) => `${(at / end * 100).toFixed(2)}%`;
@@ -6,7 +7,8 @@ const words: Record<string, string> = { done: 'done', failed: 'failed', refused:
 ---
 <figure class="run" data-run={end}>
   <div class="run-bar">
-    <p class="run-prompt"><span aria-hidden="true">›</span> {run.prompt}</p>
+    <p class="run-prompt"><span aria-hidden="true">»</span> {run.prompt}</p>
+    <Rail />
     <button class="run-replay" type="button" hidden>Replay</button>
   </div>
   <svg class="run-strip" aria-hidden="true">

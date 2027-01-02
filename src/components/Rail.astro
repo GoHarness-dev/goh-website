@@ -1,0 +1,8 @@
+---
+import data from '../../data/ui.json';
+import { readUI } from '../lib/ui';
+const { rail } = readUI(data);
+---
+<p class="rail" aria-label={`This run went through ${rail.map(({ name }) => name).join(', ')}`}>
+  {rail.map(({ name }) => <span aria-hidden="true">✓ {name}</span>)}
+</p>

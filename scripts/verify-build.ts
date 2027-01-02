@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enginePlatforms, engineGitHub } from '../src/lib/engine.ts';
+import { readUI } from '../src/lib/ui.ts';
 import { packages } from '../src/lib/downloads.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -13,6 +14,7 @@ const work = mkdtempSync(join(tmpdir(), 'goh-site-build-'));
 const repo = 'fixture-owner/fixture-desktop';
 const catalog = join(work, 'desktop.json');
 const engine = join(work, 'engine.json');
+const ui = readUI(JSON.parse(readFileSync(join(root, 'data/ui.json'), 'utf8')));
 const env = { ...process.env, SITE_BASE: '/goh-website', SITE_URL: 'https://fixture-owner.github.io', ASTRO_TELEMETRY_DISABLED: '1', DESKTOP_RELEASE_REPO: repo, GOH_DOWNLOAD_CATALOG: catalog, GOH_ENGINE_CATALOG: engine };
 
 try {
@@ -26,11 +28,15 @@ try {
     const downloads = readFileSync(join(out, 'downloads/index.html'), 'utf8');
     const start = readFileSync(join(out, 'get-started/index.html'), 'utf8');
     const verification = readFileSync(join(out, 'verification/index.html'), 'utf8');
+    const terminal = readFileSync(join(out, 'terminal/index.html'), 'utf8');
     const benchmarks = readFileSync(join(out, 'benchmarks/index.html'), 'utf8');
     assert.ok(home.includes('A coding agent that shows what it checked') && home.includes('--hello---world-'));
     assert.ok(start.includes('GOH_INSTALL_DIR') && start.includes('/providers') && start.includes('/models'));
     assert.ok(verification.includes('id="access-settings"') && verification.includes('What stays on your machine'));
     assert.ok(home.includes('Website beta'));
+    const css = readFileSync(join(out, 'theme.css'), 'utf8');
+    for (const { accent } of ui.themes.filter(({ name }) => name === 'dark' || name === 'light')) assert.ok(css.includes(accent));
+    for (const { name } of [...ui.stages, { commands: ui.while_running }].flatMap(({ commands }) => commands)) assert.ok(terminal.includes(`<code>${name}</code>`));
     assert.equal(downloads.includes('GoHarness Desktop Beta'), state === 'complete');
 
     assert.ok(home.includes('href="/goh-website/downloads/"'));
@@ -40,7 +46,7 @@ try {
     assert.ok(benchmarks.includes('id="harness-bench-rounds-unseen-tasks"'));
     for (const html of [home, benchmarks]) assert.doesNotMatch(html, /gpt-6\.[12]-sol/);
     const site = 'https://fixture-owner.github.io/goh-website';
-    const pages = [[home, '/'], [start, '/get-started/'], [verification, '/verification/'], [downloads, '/downloads/'], [benchmarks, '/benchmarks/']];
+    const pages = [[home, '/'], [start, '/get-started/'], [terminal, '/terminal/'], [verification, '/verification/'], [downloads, '/downloads/'], [benchmarks, '/benchmarks/']];
     for (const [html, route] of pages) {
       assert.ok(html.includes(`rel="canonical" href="${site}${route}"`));
       assert.ok(html.includes(`property="og:url" content="${site}${route}"`));

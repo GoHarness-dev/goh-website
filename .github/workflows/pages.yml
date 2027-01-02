@@ -38,6 +38,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run refresh:downloads
+      - name: Refresh the terminal UI description
+        run: npm run refresh:ui
       - uses: actions/configure-pages@v5
         id: pages
       - name: Build static pages

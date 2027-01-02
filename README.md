@@ -37,11 +37,14 @@ Run `npm run check:catalogs` to compare both checked-in catalogs with GitHub wit
 
 `data/engine.json` tracks public stable CLI releases from [GoHarness-dev/goh](https://github.com/GoHarness-dev/goh/releases/latest). The site shows uploaded CLI assets for macOS, Linux, and Windows. Binary links, sizes, and SHA-256 checksums refer to the same published version.
 
+`data/ui.json` is GoHarness's `docs/ui.json` at that release: the terminal's colors, commands, keys and access levels, generated from its code. `npm run refresh:ui` copies it and moves the guide links in `src/content/verification.md` to the same tag. The site's colors (`src/lib/ui.ts`, served as `theme.css`) and the Terminal page come from it, so neither is edited here.
+
 `data/desktop-config.json` sets the Desktop repository and the matrix required for a complete release. The default requires the five installers produced by the desktop release workflow for macOS Universal, Ubuntu amd64 and arm64, and Windows amd64 and arm64. The website links to the bundled GoHarness engine version when the Desktop release notes record it. To change the production Desktop release repository, update `data/desktop-config.json` and refresh the catalog in the same commit. Local and Pages builds can use `DESKTOP_RELEASE_REPO` for a matching refresh and build.
 
 ```sh
 npm run refresh:engine
 npm run refresh:downloads
+npm run refresh:ui
 npm run build
 ```
 
@@ -49,7 +52,7 @@ Both scripts resolve GitHub’s public latest-release endpoint at build time. Ab
 
 ## Production on Vercel
 
-The Vercel project builds the `main` branch. [Sync GoHarness releases](.github/workflows/sync-releases.yml) checks the public CLI and Desktop releases on GitHub hourly and on manual dispatch. It commits the catalogs to the default branch only when the release data changes. Vercel deploys the updated catalogs through its GitHub integration. GitHub may delay scheduled runs. The download links remain pinned to the catalog’s exact version between builds.
+The Vercel project builds the `main` branch. [Sync GoHarness releases](.github/workflows/sync-releases.yml) checks the public CLI and Desktop releases on GitHub hourly and on manual dispatch. It commits the catalogs and the terminal description to the default branch only when the release data changes. Vercel deploys the updated catalogs through its GitHub integration. GitHub may delay scheduled runs. The download links remain pinned to the catalog’s exact version between builds.
 
 The production hostname comes from Vercel, and preview builds use `noindex`. The headers in `vercel.json` enforce HTTPS, block framing and outbound browser requests made by page scripts, and restrict image, stylesheet, and font loads to this origin. Every page loads a single script pinned by both CSP and Subresource Integrity. Inline scripts and styles are blocked. When editing `public/interactions.js`, regenerate its CSP hash with `openssl dgst -sha384 -binary public/interactions.js | openssl base64 -A` and replace the existing value after `sha384-` in `vercel.json`. The static build test checks that the file, CSP, and rendered script integrity agree.
 

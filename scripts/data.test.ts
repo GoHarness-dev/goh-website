@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { readBenchmarkSets, readPaper } from '../src/lib/benchmarks.ts';
 import { engineFromLatest } from '../src/lib/engine.ts';
+import { readUI, themeCss } from '../src/lib/ui.ts';
 import { catalogFromLatest, configSchema, packages, readCatalog } from '../src/lib/downloads.ts';
 
 function json(path: string) {
@@ -93,4 +94,13 @@ test('engine catalog follows the stable tag and only exposes recognized uploaded
     { name: 'goh-windows-amd64.exe', state: 'uploaded', size: 300 },
   ] });
   assert.deepEqual(partial.release?.assets, { 'goh-darwin-amd64': 500 });
+});
+
+test('the terminal UI description is complete and gives the site its colors', () => {
+  const ui = json('../data/ui.json');
+  assert.match(themeCss(readUI(ui)), /--accent: light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\);/);
+  const unsafe = structuredClone(ui);
+  unsafe.themes.find(({ name }: { name: string }) => name === 'dark').accent = 'red;}';
+  assert.throws(() => readUI(unsafe));
+  assert.throws(() => readUI({ ...ui, schema: 2 }));
 });

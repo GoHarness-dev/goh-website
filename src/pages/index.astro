@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import RecordedRun from '../components/RecordedRun.astro';
 import AccessTable from '../components/AccessTable.astro';
 import Bars from '../components/Bars.astro';
-import { path, siteRoutes, taggedSource, upstream, userGuide } from '../lib/site';
+import { engineTag, path, siteRoutes, taggedSource, userGuide } from '../lib/site';
 
 const outcomes = [
   { name: 'Verified', state: 'passed', text: 'The check you configured passed after the last change. The record keeps the command and its exit code.' },
@@ -34,7 +34,7 @@ const requests = [
         <p>GoHarness is one program for your terminal. It edits your project with the model you choose, runs tests and other checks, and records how the run ended, whatever the model says about it.</p>
         <div class="hero-actions">
           <a class="button primary" href={path(siteRoutes.start)}>Install GoHarness</a>
-          <a href={upstream}>Read the source</a>
+          <a href={path(siteRoutes.terminal)}>See how a session goes</a>
         </div>
       </div>
     </section>
@@ -63,7 +63,7 @@ const requests = [
 
   <section class="shell section" aria-labelledby="features" data-draw>
     <div class="section-head">
-      <h2 id="features">What you get in v1.3.1</h2>
+      <h2 id="features">What you get in {engineTag}</h2>
       <p>Everything here is in the current release for macOS, Linux and Windows. The links go to the guide for that version.</p>
     </div>
     <ul class="features">
@@ -85,7 +85,7 @@ const requests = [
     <div class="hero-actions">
       <a class="button primary" href={path(siteRoutes.start)}>Install GoHarness</a>
       <a href={path(siteRoutes.downloads)}>Download a binary</a>
-      <a href={`${taggedSource}/README.md`}>Read the v1.3.1 README</a>
+      <a href={`${taggedSource}/README.md`}>Read the {engineTag} README</a>
     </div>
   </section>
 </Site>
