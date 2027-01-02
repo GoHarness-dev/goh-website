@@ -1,7 +1,7 @@
 import { engineGitHub } from './engine.ts';
 
 export const upstream = engineGitHub;
-export const taggedSource = `${upstream}/blob/v1.3.0`;
+export const taggedSource = `${upstream}/blob/v1.3.1`;
 export const userGuide = `${taggedSource}/docs/USER_GUIDE.md`;
 
 export const siteRoutes = {
