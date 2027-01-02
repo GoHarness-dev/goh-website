@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "release": {
-    "tag": "v1.3.1",
-    "publishedAt": "2027-01-02T15:54:29Z",
+    "tag": "v1.4.0",
+    "publishedAt": "2027-01-02T18:19:11Z",
     "assets": {
-      "goh-darwin-amd64": 16983136,
-      "goh-darwin-arm64": 15682786,
-      "goh-linux-amd64": 16621728,
-      "goh-linux-arm64": 15204512,
-      "goh-windows-amd64.exe": 17082880,
-      "goh-windows-arm64.exe": 15484416,
+      "goh-darwin-amd64": 17078864,
+      "goh-darwin-arm64": 15766850,
+      "goh-linux-amd64": 16715936,
+      "goh-linux-arm64": 15335584,
+      "goh-windows-amd64.exe": 17179648,
+      "goh-windows-arm64.exe": 15568896,
       "SHA256SUMS": 506
     }
   }

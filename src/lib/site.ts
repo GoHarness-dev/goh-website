@@ -1,12 +1,16 @@
-import { engineGitHub } from './engine.ts';
+import { engineGitHub, readEngineCatalog } from './engine.ts';
+import engineData from '../../data/engine.json';
 
 export const upstream = engineGitHub;
-export const taggedSource = `${upstream}/blob/v1.3.1`;
+// The release the site describes; the release sync moves it.
+export const engineTag = readEngineCatalog(engineData).release?.tag ?? 'main';
+export const taggedSource = `${upstream}/blob/${engineTag}`;
 export const userGuide = `${taggedSource}/docs/USER_GUIDE.md`;
 
 export const siteRoutes = {
   home: '',
   start: 'get-started/',
+  terminal: 'terminal/',
   downloads: 'downloads/',
   verification: 'verification/',
   benchmarks: 'benchmarks/',

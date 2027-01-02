@@ -1,4 +1,6 @@
 ---
+import data from '../../data/ui.json';
+import { readUI } from '../lib/ui';
 import { path, siteRoutes, type SitePage } from '../lib/site';
 
 const { title, description, page } = Astro.props as {
@@ -6,6 +8,7 @@ const { title, description, page } = Astro.props as {
   description: string;
   page: SitePage;
 };
+const band = readUI(data).themes.find(({ name }) => name === 'dark')!.panel;
 const canonical = Astro.site && page !== 'not-found' ? new URL(path(siteRoutes[page]), Astro.site) : undefined;
 const image = Astro.site && canonical ? new URL(path('social.png'), Astro.site) : undefined;
 const imageAlt = 'GoHarness, a coding agent that shows what it checked, above the timeline of a recorded run.';
@@ -14,8 +17,9 @@ const imageAlt = 'GoHarness, a coding agent that shows what it checked, above th
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="theme-color" content="#0d2a22" />
+<meta name="theme-color" content={band} />
 <link rel="icon" href={path('icon.svg')} type="image/svg+xml" />
+<link rel="stylesheet" href={path('theme.css')} />
 {canonical && image ? (
   <>
     <link rel="canonical" href={canonical.href} />

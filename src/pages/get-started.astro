@@ -1,7 +1,7 @@
 ---
 import Command from '../components/Command.astro';
 import Site from '../layouts/Site.astro';
-import { path, siteRoutes, taggedSource, upstream, userGuide } from '../lib/site';
+import { engineTag, path, siteRoutes, taggedSource, upstream, userGuide } from '../lib/site';
 
 const installGuide = `${taggedSource}/README.md#install`;
 const macLinux = `curl -fL ${upstream}/releases/latest/download/install.sh -o install.sh`;
@@ -50,13 +50,14 @@ scoop install goh/goh`;
           <p>Choose Plan and ask <strong>“Explain what this project does and tell me which command runs its tests.”</strong> Then switch to Build and ask for a scoped change. Review the diff and the check before relying on the result.</p>
           <ul class="text-links">
             <li><a href={`${taggedSource}/README.md#quick-start`}>Quick start</a></li>
+            <li><a href={path(siteRoutes.terminal)}>Commands and keys</a></li>
             <li><a href={`${userGuide}#agents-profiles-and-model-roles`}>Plan and Build</a></li>
           </ul>
         </li>
       </ol>
       <section>
         <h2>Verify a download</h2>
-        <p>The v1.3.1 release includes SHA-256 checksums and a CycloneDX SBOM. GitHub stores build attestations for the release binaries. Installers check the binary’s SHA-256 before installing. The v1.3.1 CLI binaries are unsigned. Direct browser downloads can trigger macOS quarantine or Windows SmartScreen.</p>
+        <p>The {engineTag} release includes SHA-256 checksums and a CycloneDX SBOM. GitHub stores build attestations for the release binaries. Installers check the binary’s SHA-256 before installing. The {engineTag} CLI binaries are unsigned. Direct browser downloads can trigger macOS quarantine or Windows SmartScreen.</p>
       </section>
       <section>
         <h2>Pin or maintain an install</h2>

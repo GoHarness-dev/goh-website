@@ -12,6 +12,7 @@ const scriptIntegrity = config.headers.flatMap(({ headers }) => headers)
 if (!scriptIntegrity) throw new Error('Missing CSP hash for interactions.js');
 const navigation = [
   { key: 'start', label: 'Get started' },
+  { key: 'terminal', label: 'Terminal' },
   { key: 'downloads', label: 'Downloads' },
   { key: 'verification', label: 'Verification' },
   { key: 'benchmarks', label: 'Benchmarks' },
@@ -27,7 +28,7 @@ const navigation = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href={path()} aria-label="GoHarness home"><Icon name="terminal" size={20} />GoHarness</a>
+        <a class="brand" href={path()} aria-label="GoHarness home"><span class="chip">goh</span>GoHarness</a>
         <nav aria-label="Main navigation">
           {navigation.map(({ key, label }) => <a href={path(siteRoutes[key])} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
         </nav>
@@ -37,7 +38,7 @@ const navigation = [
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="brand" href={path()}><Icon name="terminal" size={18} />GoHarness</a>
+        <a class="brand" href={path()}><span class="chip">goh</span>GoHarness</a>
         <div><a href={path('downloads/')}>Downloads</a><a href={upstream}>Source on GitHub</a></div>
         <p class="site-status">Website beta</p>
       </div>

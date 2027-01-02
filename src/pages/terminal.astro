@@ -1,0 +1,65 @@
+---
+import Site from '../layouts/Site.astro';
+import { engineTag, path, siteRoutes, userGuide } from '../lib/site';
+import { readUI } from '../lib/ui';
+import data from '../../data/ui.json';
+const ui = readUI(data);
+---
+<Site title="Using GoHarness in the terminal | GoHarness" description="Every step of a GoHarness session in the terminal, with its commands and keys." page="terminal">
+  <article class="shell page">
+    <header class="page-head">
+      <h1>Using the terminal</h1>
+      <p>A session goes from asking to proof. Commands are grouped by the step they serve, here and when you press <kbd>Ctrl+P</kbd>. This page describes {engineTag}.</p>
+    </header>
+
+    <section class="section" aria-labelledby="typing">
+      <div class="section-head">
+        <h2 id="typing">While you type</h2>
+        <p>Suggestions come from your project and the last run. They cost no tokens, and nothing is sent until you press Enter.</p>
+      </div>
+      <dl class="keys">{ui.typing.map(({ name, text }) => <div><dt><kbd>{name}</kbd></dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section class="section" aria-labelledby="rail">
+      <div class="section-head">
+        <h2 id="rail">What goh is doing</h2>
+        <p>The top right of the screen shows how far a run has come.</p>
+      </div>
+      <dl class="keys">{ui.rail.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section class="section" aria-labelledby="commands">
+      <div class="section-head">
+        <h2 id="commands">Commands, step by step</h2>
+        <p>Type one on an empty line, or press <kbd>?</kbd> to read them in the terminal.</p>
+      </div>
+      {ui.stages.map(({ name, text, commands }) => <section class="stage">
+        <div><h3>{name}</h3><p>{text}.</p></div>
+        <dl class="keys">{commands.map((item) => <div><dt><code>{item.name}</code></dt><dd>{item.text}</dd></div>)}</dl>
+      </section>)}
+      <section class="stage">
+        <div><h3>While goh works</h3><p>These also work during a run.</p></div>
+        <dl class="keys">{ui.while_running.map((item) => <div><dt><code>{item.name}</code></dt><dd>{item.text}</dd></div>)}</dl>
+      </section>
+    </section>
+
+    <section class="section" aria-labelledby="levels">
+      <div class="section-head">
+        <h2 id="levels">How much goh does alone</h2>
+        <p><kbd>Shift+Tab</kbd> changes the level. <a href={path(siteRoutes.verification) + '#access-settings'}>Permissions and the sandbox</a></p>
+      </div>
+      <dl class="keys">{ui.access.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section class="section" aria-labelledby="shell">
+      <div class="section-head">
+        <h2 id="shell">From your shell</h2>
+        <p>Run <code>goh COMMAND --help</code> for flags. <a href={userGuide}>User guide</a></p>
+      </div>
+      {ui.cli.map(({ name, commands }) => <section class="stage">
+        <div><h3>{name}</h3></div>
+        <dl class="keys">{commands.map((item) => <div><dt><code>goh {item.name}</code></dt><dd>{item.text}</dd></div>)}</dl>
+      </section>)}
+    </section>
+  </article>
+</Site>

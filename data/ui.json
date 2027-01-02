@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "name": "Ask",
+      "text": "Say what should change, and choose who answers",
+      "commands": [
+        {
+          "name": "/agents",
+          "text": "Select Build, Plan or a custom agent"
+        },
+        {
+          "name": "/models",
+          "text": "Select a configured model profile"
+        },
+        {
+          "name": "/effort",
+          "text": "Reasoning effort for this session: /effort low|medium|high|off"
+        },
+        {
+          "name": "/editor",
+          "text": "Edit the prompt in $VISUAL or $EDITOR (Ctrl+X E)"
+        },
+        {
+          "name": "/timeline",
+          "text": "Search recent prompts and recall into the composer"
+        },
+        {
+          "name": "/skills",
+          "text": "View available skills"
+        },
+        {
+          "name": "/commands",
+          "text": "List custom commands"
+        }
+      ]
+    },
+    {
+      "name": "Steer",
+      "text": "Decide how much goh does alone, and follow it",
+      "commands": [
+        {
+          "name": "/access",
+          "text": "How much goh does without asking, for this session or a folder (Shift+Tab cycles)"
+        },
+        {
+          "name": "/todos",
+          "text": "View session tasks"
+        },
+        {
+          "name": "/jobs",
+          "text": "Background jobs: view output or stop"
+        }
+      ]
+    },
+    {
+      "name": "Review",
+      "text": "See what changed and why",
+      "commands": [
+        {
+          "name": "/changes",
+          "text": "Files changed in this session, with diffs"
+        },
+        {
+          "name": "/snapshots",
+          "text": "Whole-project changes per run, with restore commands"
+        },
+        {
+          "name": "/details",
+          "text": "Cycle tool details: last lines of each result (default), all output, plus fetched-page previews"
+        },
+        {
+          "name": "/thinking",
+          "text": "Show or hide the model's reasoning"
+        },
+        {
+          "name": "/find",
+          "text": "Search this session, including earlier turns: /find text"
+        },
+        {
+          "name": "/copy",
+          "text": "Copy any recent message to the clipboard"
+        },
+        {
+          "name": "/export",
+          "text": "Save the conversation as a Markdown transcript"
+        }
+      ]
+    },
+    {
+      "name": "Go back",
+      "text": "Undo a turn, or try another way from an earlier one",
+      "commands": [
+        {
+          "name": "/undo",
+          "text": "Undo the last turn and restore its checkpointed files"
+        },
+        {
+          "name": "/redo",
+          "text": "Return to the turn removed by /undo"
+        },
+        {
+          "name": "/fork",
+          "text": "Branch the full session or start before an earlier turn"
+        }
+      ]
+    },
+    {
+      "name": "Session",
+      "text": "Keep, name, shorten and reopen conversations",
+      "commands": [
+        {
+          "name": "/new",
+          "text": "Start a new conversation"
+        },
+        {
+          "name": "/sessions",
+          "text": "Open a saved session"
+        },
+        {
+          "name": "/rename",
+          "text": "Rename this session: /rename title (empty resets)"
+        },
+        {
+          "name": "/compact",
+          "text": "Compact the conversation; /compact focus keeps what you name"
+        },
+        {
+          "name": "/status",
+          "text": "Inspect provider, context, permissions and integrations"
+        },
+        {
+          "name": "/exit",
+          "text": "Quit GoHarness (also /quit, Ctrl+D)"
+        }
+      ]
+    },
+    {
+      "name": "Workspace",
+      "text": "Choose the folder and how the screen looks",
+      "commands": [
+        {
+          "name": "/workspace",
+          "text": "Choose a workspace"
+        },
+        {
+          "name": "/sidebar",
+          "text": "Toggle session sidebar"
+        },
+        {
+          "name": "/timestamps",
+          "text": "Show or hide when each prompt was sent"
+        },
+        {
+          "name": "/theme",
+          "text": "Choose a color theme (Ctrl+X T)"
+        }
+      ]
+    },
+    {
+      "name": "Setup",
+      "text": "Connect models and tools",
+      "commands": [
+        {
+          "name": "/providers",
+          "text": "Manage providers: switch, add, test, change models and keys"
+        },
+        {
+          "name": "/connect",
+          "text": "Add a provider: ChatGPT, Claude API, OpenAI, OpenRouter, Gemini, Groq, Ollama or custom"
+        },
+        {
+          "name": "/mcp",
+          "text": "MCP prompts; /mcp login NAME signs in to a remote server (logout forgets it)"
+        },
+        {
+          "name": "/settings",
+          "text": "Settings and advanced configuration"
+        },
+        {
+          "name": "/help",
+          "text": "How a session goes, every command and key (? on an empty line)"
+        }
+      ]
+    }
+  ],
+  "while_running": [
+    {
+      "name": "/steer",
+      "text": "Send a message into this run: /steer text"
+    },
+    {
+      "name": "/find",
+      "text": "Search this session: /find text"
+    },
+    {
+      "name": "/thinking",
+      "text": "Show or hide the model's reasoning"
+    },
+    {
+      "name": "/details",
+      "text": "Cycle tool details"
+    },
+    {
+      "name": "/timestamps",
+      "text": "Show or hide when each prompt was sent"
+    },
+    {
+      "name": "/sidebar",
+      "text": "Toggle session sidebar"
+    }
+  ],
+  "rail": [
+    {
+      "name": "explore",
+      "text": "goh reads and searches the project"
+    },
+    {
+      "name": "change",
+      "text": "goh edits files"
+    },
+    {
+      "name": "prove",
+      "text": "goh runs checks; without one the run ends as not proven"
+    }
+  ],
+  "typing": [
+    {
+      "name": "→",
+      "text": "take the suggested step or the rest of the line (Ctrl+→ one word)"
+    },
+    {
+      "name": "Tab",
+      "text": "complete; on an empty line, switch agent"
+    },
+    {
+      "name": "↑ ↓",
+      "text": "choose a completion, move lines, then earlier prompts"
+    },
+    {
+      "name": "@ name",
+      "text": "attach a project file or name a subagent"
+    },
+    {
+      "name": "# name",
+      "text": "point to a function or type by file and line"
+    },
+    {
+      "name": "! command",
+      "text": "run a shell command yourself"
+    },
+    {
+      "name": "Shift+Tab",
+      "text": "how much goh does without asking"
+    },
+    {
+      "name": "Ctrl+X E",
+      "text": "write in your editor"
+    }
+  ],
+  "access": [
+    {
+      "name": "Ask",
+      "text": "Asks before every edit and command"
+    },
+    {
+      "name": "Auto-edit",
+      "text": "Edits files without asking; commands still ask"
+    },
+    {
+      "name": "Auto",
+      "text": "Edits and runs commands without asking; commands can only write inside the folder (sandboxed)"
+    },
+    {
+      "name": "Full access",
+      "text": "Everything without asking and without a sandbox; only for folders you can afford to lose"
+    }
+  ],
+  "themes": [
+    {
+      "name": "terminal",
+      "background": "",
+      "panel": "",
+      "foreground": "",
+      "muted": "#808080",
+      "accent": "#008ea2",
+      "warn": "#b07a14",
+      "good": "#28a050",
+      "bad": "#d24650"
+    },
+    {
+      "name": "dark",
+      "background": "#0a0a0a",
+      "panel": "#181818",
+      "foreground": "#e6e6e6",
+      "muted": "#848484",
+      "accent": "#54ced6",
+      "warn": "#f0c254",
+      "good": "#88d470",
+      "bad": "#f47068"
+    },
+    {
+      "name": "light",
+      "background": "#fafafa",
+      "panel": "#ebebeb",
+      "foreground": "#1c1c1c",
+      "muted": "#6e6e6e",
+      "accent": "#00687a",
+      "warn": "#8c5400",
+      "good": "#1a7632",
+      "bad": "#be2832"
+    },
+    {
+      "name": "high-contrast",
+      "background": "#000000",
+      "panel": "#1c1c1c",
+      "foreground": "#ffffff",
+      "muted": "#c8c8c8",
+      "accent": "#00e5ff",
+      "warn": "#ffc800",
+      "good": "#5aff78",
+      "bad": "#ff5a5a"
+    }
+  ],
+  "cli": [
+    {
+      "name": "Work",
+      "commands": [
+        {
+          "name": "chat",
+          "text": "open the terminal UI (the default with no command)"
+        },
+        {
+          "name": "run",
+          "text": "run one request headlessly: goh run fix the tests"
+        },
+        {
+          "name": "resume",
+          "text": "continue a saved session by ID"
+        },
+        {
+          "name": "pr",
+          "text": "check out a GitHub pull request with gh, then open the UI"
+        },
+        {
+          "name": "worktree",
+          "text": "open the UI in a separate git worktree: goh worktree NAME|list"
+        },
+        {
+          "name": "parallel",
+          "text": "run tasks at once, each headless in its own git worktree: goh parallel TASK... [-- RUN FLAGS]"
+        },
+        {
+          "name": "replay",
+          "text": "send a saved session's prompts again to other models, each in its own worktree: goh replay SESSION --models A,B"
+        },
+        {
+          "name": "watch",
+          "text": "rerun the tests as files change; fix failures on the side as a patch: goh watch [--test CMD] [--auto]"
+        }
+      ]
+    },
+    {
+      "name": "Sessions and changes",
+      "commands": [
+        {
+          "name": "sessions",
+          "text": "list, rename, export, import, delete or salvage sessions"
+        },
+        {
+          "name": "export",
+          "text": "export a session (default: this project's latest) as JSON or Markdown"
+        },
+        {
+          "name": "import",
+          "text": "import a session exported with goh export"
+        },
+        {
+          "name": "compact",
+          "text": "compact a saved session by ID"
+        },
+        {
+          "name": "changes",
+          "text": "show files changed in a session"
+        },
+        {
+          "name": "snapshots",
+          "text": "whole-project snapshots per run: list, diff, restore, undo"
+        },
+        {
+          "name": "stats",
+          "text": "token usage and activity over recent days"
+        }
+      ]
+    },
+    {
+      "name": "Providers and settings",
+      "commands": [
+        {
+          "name": "providers",
+          "text": "list, use or remove connected providers (no arguments: open the manager)"
+        },
+        {
+          "name": "workspaces",
+          "text": "list trusted project folders, or forget one: goh workspaces forget PATH"
+        },
+        {
+          "name": "setup",
+          "text": "connect a provider (opens the provider manager)"
+        },
+        {
+          "name": "auth",
+          "text": "sign in with ChatGPT: login, switch, status, models, logout; list credential sources; store file|keychain"
+        },
+        {
+          "name": "models",
+          "text": "list models available from the configured provider"
+        },
+        {
+          "name": "settings",
+          "text": "open settings"
+        },
+        {
+          "name": "config",
+          "text": "print the effective configuration, secrets removed"
+        },
+        {
+          "name": "doctor",
+          "text": "check configuration and integrations"
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "commands": [
+        {
+          "name": "agents",
+          "text": "list built-in, configured and project agents"
+        },
+        {
+          "name": "mcp",
+          "text": "MCP servers: goh mcp list | add NAME | remove NAME | login NAME | logout NAME"
+        },
+        {
+          "name": "memory",
+          "text": "opt-in project notes: add, list, recall, delete"
+        },
+        {
+          "name": "serve",
+          "text": "local HTTP API"
+        },
+        {
+          "name": "attach",
+          "text": "terminal UI for a running goh serve: goh attach [ADDRESS]"
+        },
+        {
+          "name": "acp",
+          "text": "Agent Client Protocol over stdio for editors"
+        }
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "commands": [
+        {
+          "name": "version",
+          "text": "print the version"
+        },
+        {
+          "name": "upgrade",
+          "text": "install the latest release over this goh (--check to only look)"
+        },
+        {
+          "name": "uninstall",
+          "text": "remove goh and its data (lists first; --yes to remove)"
+        },
+        {
+          "name": "completion",
+          "text": "print a shell completion script: bash, zsh or fish"
+        }
+      ]
+    }
+  ]
+}
